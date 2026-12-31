@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>心王無住，業強者先 — 禪宗心性與阿毗達摩往生四業</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #3b593f;
+      --warning: #765c38;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.375rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead / Title Block */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0;
+      margin-bottom: var(--space-sm);
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0 0;
+      max-width: 58ch;
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      line-height: 1.3;
+      user-select: none;
+      align-self: start;
+    }
+
+    /* Prose & Section Structure */
+    .narrative-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+    .narrative-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .section-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-lede {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 62ch;
+    }
+
+    .prose {
+      max-width: 66ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .prose-muted {
+      max-width: 66ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.96875rem;
+    }
+
+    /* Washi spine cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .washi-card--moss {
+      border-left: var(--rule-moss-left);
+    }
+
+    .washi-card--cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .washi-card .card-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Pull quote / scripture block */
+    .scripture-quote {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      margin: 0;
+      max-width: 66ch;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .scripture-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+
+    .scripture-quote figcaption {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .kiln-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      letter-spacing: 0;
+    }
+
+    .kiln-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .kiln-btn.is-active,
+    .kiln-btn--primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .kiln-btn.is-active:hover,
+    .kiln-btn--primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .kiln-btn--cinnabar.is-active {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    .kiln-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .kiln-tag {
+      display: inline-block;
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      letter-spacing: 0;
+    }
+
+    .kiln-tag--cinnabar {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    /* Interactive Stage Containers */
+    .interactive-panel {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (max-width: 680px) {
+      .split-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .sub-panel {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .sub-panel-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .comparison-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    @container (max-width: 560px) {
+      .comparison-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .lens-box {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-top: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .lens-box--cinnabar {
+      border-top-color: var(--tertiary);
+    }
+
+    .lens-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .lens-box--cinnabar .lens-label {
+      color: var(--tertiary);
+    }
+
+    /* Section 2: Platform Sutra Interactive Mind-City */
+    .city-node-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .city-node-btn {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--rule-linen);
+      border-left: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .city-node-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .city-node-btn.is-active {
+      background: var(--surface-container);
+      border-left-color: var(--tertiary);
+    }
+
+    .city-node-btn .node-head {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .city-node-btn .node-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* SVG Diagram Styling using ONLY CSS tokens */
+    .svg-frame {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .mind-svg {
+      width: 100%;
+      min-height: 220px;
+      height: auto;
+      display: block;
+    }
+
+    .svg-stroke-sumi { stroke: var(--outline); fill: none; }
+    .svg-stroke-moss { stroke: var(--secondary); fill: none; }
+    .svg-stroke-cinnabar { stroke: var(--tertiary); fill: none; }
+    .svg-stroke-linen { stroke: var(--outline-variant); fill: none; }
+    .svg-fill-paper { fill: var(--background); }
+    .svg-fill-washi { fill: var(--surface-container-low); }
+    .svg-fill-clay { fill: var(--surface-container); }
+    .svg-fill-moss { fill: var(--secondary); }
+    .svg-fill-cinnabar { fill: var(--tertiary); }
+    .svg-fill-ochre { fill: var(--data-4); }
+    .svg-fill-ink { fill: var(--on-surface); }
+    .svg-text-ink { fill: var(--on-surface); font-family: var(--font-headline); }
+    .svg-text-body { fill: var(--on-surface-variant); font-family: var(--font-body); }
+    .svg-text-moss { fill: var(--secondary); font-family: var(--font-body); }
+    .svg-text-cinnabar { fill: var(--tertiary); font-family: var(--font-body); }
+    .svg-text-mono { fill: var(--on-surface-variant); font-family: var(--font-label); }
+
+    /* Section 3: Four Kammas Simulator Controls */
+    .kamma-control-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .kamma-control-card {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .kamma-control-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .control-label-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .control-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    input[type="range"].kiln-range {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .range-readout {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      min-width: 3.5rem;
+      text-align: right;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .direction-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Priority Bars */
+    .priority-bars {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .priority-bar-row {
+      display: grid;
+      grid-template-columns: 5.5rem minmax(0, 1fr) 3.5rem;
+      gap: var(--space-sm);
+      align-items: center;
+      font-size: 0.875rem;
+    }
+
+    .bar-track {
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .bar-fill--cinnabar {
+      background: var(--tertiary);
+    }
+
+    .bar-fill--ink {
+      background: var(--primary);
+    }
+
+    /* Section 4: Cases & Kiln Table */
+    .case-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .case-selector {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-left: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .case-selector:hover {
+      background: var(--surface-container);
+    }
+
+    .case-selector.is-active {
+      background: var(--surface-container);
+      border-left: 2px solid var(--tertiary);
+    }
+
+    .case-selector .case-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+
+    .case-selector .case-meta {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+
+    .kiln-table thead th {
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    .kiln-table tbody td {
+      border-bottom: var(--rule-linen);
+      padding: var(--space-md);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    .kiln-table tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+
+    /* Section 5: Contemplation Checklist */
+    .checklist-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .check-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+      min-height: 44px;
+    }
+
+    .check-item:hover {
+      background: var(--surface-container);
+    }
+
+    .check-item.is-checked {
+      border-left: var(--rule-moss-left);
+      background: var(--surface-container-low);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .check-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .check-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    .status-banner {
+      background: var(--background);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .inline-feedback {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+      min-height: 1.25rem;
+    }
+
+    /* Footer / Sources */
+    .sources-footer {
+      padding-top: var(--space-lg);
+      border-top: var(--rule-sumi);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .masthead {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .interactive-panel {
+        padding: var(--space-md);
+      }
+      .priority-bar-row {
+        grid-template-columns: 4.5rem minmax(0, 1fr) 3rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div>
+        <div class="kicker">賢首禪苑講座析要 · 《六祖壇經》敦煌本 × 《阿毗達摩論》</div>
+        <h1 class="display-title">心王無住，業強者先</h1>
+        <p class="subhead-moss">從傅大士《心王銘》的「緣起性空」與六祖的「當下淨土」，貫通臨終決定去向的往生四業法則</p>
+      </div>
+      <div class="seal-stamp" aria-label="講座卷次印記">二十七講 · 往生四業</div>
+    </header>
+
+    <!-- Opening Thesis & Summary Anchors -->
+    <section class="narrative-section" aria-labelledby="sec-intro-title">
+      <div class="section-header">
+        <span class="section-index">00 · PROLOGUE</span>
+        <h2 id="sec-intro-title" class="section-title">學佛最大的兩道關卡：誤把「心王」當神我，誤把「往生」留臨終</h2>
+      </div>
+      <p class="prose">
+        許多修學佛法多年的人，往往卡在同一個矛盾裡：一方面聽聞佛陀教示「諸法無我」，另一方面讀到《心王銘》或「一切唯心造」時，卻在不知不覺中假定體內住著一個永恆不變、能絕對作主的心王。這正是佛世時印度婆羅門教「神我／梵我論」的核心主張——它看起來莊嚴高深，卻與佛陀所悟的「緣起性空」正面衝突。
+      </p>
+      <p class="prose">
+        另一道關卡則關乎生死交關。既然眾生本具如來智慧德相，為何現實中仍隨境煩惱、貪瞋熾盛？《六祖壇經》點出「自性迷，佛即是眾生；自性悟，眾生即是佛」；而《阿毗達摩論》更進一步揭示臨終之門的冷靜法則：<strong>理論上雖以「重業、臨死業、慣行業、一般業」排定先後，實務上卻永遠遵守「業強者先」</strong>。唯有將緣起性空的智慧鍛造為每日的「慣行業」，才不致在臨終剎那因宿愧或驚惶而飄沉。
+      </p>
+      <div class="card-grid">
+        <article class="washi-card washi-card--moss">
+          <span class="card-kicker">第一把鑰匙 · 體相</span>
+          <div class="value">心王即「本無」</div>
+          <p class="note">王非單一主宰，乃條件所成之「緣起性空」；真如「如實空、如實不空」。</p>
+        </article>
+        <article class="washi-card">
+          <span class="card-kicker">第二把鑰匙 · 淨土</span>
+          <div class="value">十萬八千即當下</div>
+          <p class="note">除十惡即行十萬，無八邪即過八千；隨其心淨，當下不異西方。</p>
+        </article>
+        <article class="washi-card washi-card--cinnabar">
+          <span class="card-kicker">第三把鑰匙 · 往生</span>
+          <div class="value">業強者先，斜樹倒向</div>
+          <p class="note">重業與臨死業若不特別強烈，最終便由平日累積的「慣行業」決定去向。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 1: Mind-King & Emptiness -->
+    <section class="narrative-section reveal-section" aria-labelledby="sec-1-title">
+      <div class="section-header">
+        <span class="section-index">01 · MIND-KING &amp; EMPTINESS</span>
+        <h2 id="sec-1-title" class="section-title">破除「神我」陷阱：王即是緣起性空，真如兼攝空與不空</h2>
+        <p class="section-lede">「若有一永恆不變之真心，即是神我，非佛法也；正因心性無自性，凡夫方能成佛。」</p>
+      </div>
+
+      <p class="prose">
+        體佛法師在第二十七講開宗明義指出：傅大士《心王銘》首句「觀心空王」，其中的「王」絕非獨斷專行的主宰者。世間一國之君，若無丞相總理政務、太尉掌理軍權、御史大夫監察糾彈，以及土地、人民與法度相互依待，一人如何稱王？以此觀心，「王」正是眾緣和合而生的代稱——<strong>「心即王也，王者緣起也，緣起性空也。」</strong>
+      </p>
+      <p class="prose">
+        古德最初翻譯「王」之本體時曾稱之為「本無」，後來因恐眾生從字面誤認「一無所有」，才改譯為「真如」。正因為心性是「空」（沒有固定不變的自性，猶如一張空白畫紙或一座空曠講堂），它才具備無比活潑的妙用，能隨著善惡緣起畫出佛土，也能畫出地獄。若佛性真的永恆不變，凡夫將永遠是凡夫，修行與懺悔便毫無意義。
+      </p>
+
+      <div class="interactive-panel" id="mind-lens-panel">
+        <div class="btn-row" role="tablist" aria-label="心王義理檢視角度">
+          <button type="button" class="kiln-btn is-active" role="tab" aria-selected="true" id="lens-btn-0" onclick="selectMindLens(0)">一、真如二義（空與不空）</button>
+          <button type="button" class="kiln-btn" role="tab" aria-selected="false" id="lens-btn-1" onclick="selectMindLens(1)">二、外道神我 vs 佛法心王</button>
+          <button type="button" class="kiln-btn" role="tab" aria-selected="false" id="lens-btn-2" onclick="selectMindLens(2)">三、《心王銘》與《道德經》</button>
+          <button type="button" class="kiln-btn" role="tab" aria-selected="false" id="lens-btn-3" onclick="selectMindLens(3)">四、黃庭堅桂香與「貪瞋體實」</button>
+        </div>
+
+        <div id="mind-lens-content" aria-live="polite">
+          <!-- Populated by script -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Platform Sutra Pure Land -->
+    <section class="narrative-section reveal-section" aria-labelledby="sec-2-title">
+      <div class="section-header">
+        <span class="section-index">02 · PLATFORM SUTRA</span>
+        <h2 id="sec-2-title" class="section-title">西方淨土去此不遠：從「十萬八千里」到「六門清淨」的彈指轉化</h2>
+        <p class="section-lede">「生則決定生，去則實不去」——天衣義懷禪師以此八字，道破淨土「緣起」與「性空」的雙重實相。</p>
+      </div>
+
+      <figure class="scripture-quote">
+        <blockquote>
+          「使君聽，慧能與說：世尊在舍衛國說西方引化，經文分明，去此不遠。只為下根說遠，只緣上智說近。人自兩種，法無兩般；迷悟有殊，見有遲疾。迷人念佛生彼，悟者自淨其心。所以佛言：隨其心淨，則佛土淨。」
+        </blockquote>
+        <figcaption>——《六祖壇經》敦煌本〈疑問品〉對韋刺史問答</figcaption>
+      </figure>
+
+      <p class="prose">
+        為何同一個西方極樂淨土，對下根人言其距娑婆「十萬億佛土」，對上智者卻言「去此不遠」？六祖點明：法無兩種，唯有迷悟遲疾之別。而且《維摩詰經》所言「隨其心淨，則佛土淨」的「淨」，並非世俗語言中與「垢」相對的潔淨——若起心動念追求一個「清淨相」，當下已落入能所對立。依《大智度論》「因為眾生未空，故講淨」，此處的「淨」正是「本無」、是體悟緣起性空後的<strong>不二之心</strong>。
+      </p>
+
+      <div class="interactive-panel">
+        <div class="split-grid">
+          <!-- Left: Interactive Controls & Mind-City Legend -->
+          <div style="display: grid; gap: var(--space-md);">
+            <div style="display: grid; gap: var(--space-xs);">
+              <span class="control-label">切換心境視角，觀察「色身之城」的兩種顯現</span>
+              <div class="btn-row">
+                <button type="button" class="kiln-btn kiln-btn--cinnabar is-active" id="city-mode-deluded" onclick="setCityMode('deluded')">自性迷：眾生煩惱相（十萬八千遠）</button>
+                <button type="button" class="kiln-btn" id="city-mode-awakened" onclick="setCityMode('awakened')">自性悟：不二淨土相（彈指眼前）</button>
+              </div>
+            </div>
+
+            <div style="display: grid; gap: var(--space-xs);">
+              <span class="control-label">點選六祖偈頌要素，檢視內在對應關係</span>
+              <div class="city-node-grid" id="city-node-buttons">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="sub-panel" id="city-detail-box" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Right: Grounding SVG Schematic of the Mind-City -->
+          <div class="svg-frame">
+            <div class="kicker" id="city-svg-caption">心城圖譜 · 自性迷：七識我執起浪</div>
+            <svg xmlns="http://www.w3.org/2000/svg" class="mind-svg" viewBox="0 0 420 390" role="img" aria-label="六祖壇經色身之城與六門心王示意圖">
+              <defs>
+                <marker id="arrow-sumi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 9 5 L 0 9 z" class="svg-fill-ink"></path>
+                </marker>
+              </defs>
+
+              <!-- Background aura ring -->
+              <circle cx="210" cy="185" r="158" class="svg-stroke-linen" stroke-width="1" stroke-dasharray="4 4"></circle>
+
+              <!-- City wall (色身是城) -->
+              <rect id="svg-city-wall" x="62" y="45" width="296" height="280" rx="2" class="svg-fill-washi svg-stroke-sumi" stroke-width="2"></rect>
+              <text x="210" y="68" text-anchor="middle" class="svg-text-mono" font-size="11">色身是城 · 性在王在，性去王無</text>
+
+              <!-- 5 External Gates (外五門: 眼耳鼻舌身) -->
+              <g id="svg-outer-gates">
+                <rect x="44" y="95" width="36" height="24" class="svg-fill-paper svg-stroke-sumi" stroke-width="1.5"></rect>
+                <text x="62" y="111" text-anchor="middle" class="svg-text-ink" font-size="11">眼門</text>
+
+                <rect x="44" y="148" width="36" height="24" class="svg-fill-paper svg-stroke-sumi" stroke-width="1.5"></rect>
+                <text x="62" y="164" text-anchor="middle" class="svg-text-ink" font-size="11">耳門</text>
+
+                <rect x="44" y="201" width="36" height="24" class="svg-fill-paper svg-stroke-sumi" stroke-width="1.5"></rect>
+                <text x="62" y="217" text-anchor="middle" class="svg-text-ink" font-size="11">鼻門</text>
+
+                <rect x="340" y="120" width="36" height="24" class="svg-fill-paper svg-stroke-sumi" stroke-width="1.5"></rect>
+                <text x="358" y="136" text-anchor="middle" class="svg-text-ink" font-size="11">舌門</text>
+
+                <rect x="340" y="180" width="36" height="24" class="svg-fill-paper svg-stroke-sumi" stroke-width="1.5"></rect>
+                <text x="358" y="196" text-anchor="middle" class="svg-text-ink" font-size="11">身門</text>
+              </g>
+
+              <!-- Inner Gate (內一門: 意門) -->
+              <rect id="svg-inner-gate" x="172" y="311" width="76" height="26" class="svg-fill-clay svg-stroke-sumi" stroke-width="1.5"></rect>
+              <text x="210" y="328" text-anchor="middle" class="svg-text-ink" font-size="11">內門 · 意根</text>
+
+              <!-- Sea / Waves (邪心是海水，煩惱是波浪) -->
+              <path id="svg-waves" d="M 85 258 Q 116 244 147 258 T 210 258 T 273 258 T 335 258" class="svg-stroke-cinnabar" stroke-width="2"></path>
+              <path id="svg-waves-2" d="M 85 274 Q 116 260 147 274 T 210 274 T 273 274 T 335 274" class="svg-stroke-cinnabar" stroke-width="1.5" stroke-dasharray="3 3"></path>
+
+              <!-- Mount Sumeru / Ego Mountain (人我是須彌) -->
+              <polygon id="svg-sumeru" points="210,96 268,214 152,214" class="svg-fill-clay svg-stroke-cinnabar" stroke-width="1.8"></polygon>
+
+              <!-- Mind-Ground & King (心即是地，性即是王) -->
+              <circle id="svg-king-core" cx="210" cy="170" r="34" class="svg-fill-paper svg-stroke-sumi" stroke-width="2"></circle>
+              <text id="svg-core-title" x="210" y="167" text-anchor="middle" class="svg-text-ink" font-size="13" font-weight="600">人我須彌</text>
+              <text id="svg-core-sub" x="210" y="185" text-anchor="middle" class="svg-text-cinnabar" font-size="10.5">三毒熾盛</text>
+
+              <!-- Status Readout at Bottom -->
+              <text id="svg-bottom-status" x="210" y="366" text-anchor="middle" class="svg-text-cinnabar" font-size="12" font-weight="600">若不自淨其心，西方遠在十萬八千之外</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Abhidharma Four Kammas & Interactive Tree Simulator -->
+    <section class="narrative-section reveal-section" aria-labelledby="sec-3-title">
+      <div class="section-header">
+        <span class="section-index">03 · ABHIDHARMA FOUR KAMMAS</span>
+        <h2 id="sec-3-title" class="section-title">臨終之門的抉擇：《阿毗達摩論》往生四業與「業強者先」</h2>
+        <p class="section-lede">「阿毗達摩」意為殊勝超越的金剛聖義諦：一切眾生臨終皆依「業 → 業相 → 趣相」進入下一段生命。</p>
+      </div>
+
+      <p class="prose">
+        既知心性本來空寂，為何日常念頭仍不可輕忽？體佛法師以《阿毗達摩論》補充指出：眾生將死之際，會經歷一道「死亡之門」，從門前生起的「業相」決定隨後的「趣相」（投生之處）。距離這道門最近、理論上優先順序依序為：<strong>1. 重業 → 2. 臨死業 → 3. 慣行業 → 4. 一般業</strong>。
+      </p>
+      <p class="prose">
+        然而理論歸理論，實際往生時卻並非死板照順序排隊，而是嚴格遵行<strong>「業強者先」</strong>的原則。倘若某人既無特別深重難忘的重業，臨終當下亦無劇烈的善惡觸發，最終便由他平日每一天累積而成的<strong>慣行業</strong>來決定倒向——正如佛陀為摩訶蘭開示的「傾斜之樹，斷根時必倒向所傾之方」。
+      </p>
+
+      <div class="interactive-panel" id="kamma-simulator">
+        <!-- Presets -->
+        <div style="display: grid; gap: var(--space-xs);">
+          <span class="control-label">載入經典情境預設，或自行調整四業權重與善惡方向</span>
+          <div class="btn-row">
+            <button type="button" class="kiln-btn is-active" id="preset-theory" onclick="applyKammaPreset('theory')">理論順位常態</button>
+            <button type="button" class="kiln-btn" id="preset-mallika" onclick="applyKammaPreset('mallika')">莫利夫人（重業蓋過慣行）</button>
+            <button type="button" class="kiln-btn" id="preset-sona" onclick="applyKammaPreset('sona')">索那長者（臨死業救度）</button>
+            <button type="button" class="kiln-btn" id="preset-mahanama" onclick="applyKammaPreset('mahanama')">摩訶蘭（斜樹依慣行業）</button>
+            <button type="button" class="kiln-btn" id="preset-bilohita" onclick="applyKammaPreset('bilohita')">比羅現那王子（八關齋戒）</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <!-- Sliders & Direction Controls -->
+          <div class="kamma-control-list">
+            <!-- 1. Heavy Kamma -->
+            <div class="kamma-control-card">
+              <div class="kamma-control-top">
+                <div class="control-label-group">
+                  <label for="slider-heavy" class="control-label">1. 重業（Garuka）</label>
+                  <span class="control-hint">此生最深重難忘之大善願，或極深罪惡感與執著</span>
+                </div>
+                <div>
+                  <label for="dir-heavy" class="control-hint" style="display:block; margin-bottom: var(--space-xs);">性質趨向</label>
+                  <select id="dir-heavy" class="direction-select" onchange="updateKammaSim()">
+                    <option value="-1">深重罪疚／怨執（惡）</option>
+                    <option value="1">殊勝定慧／大願（善）</option>
+                  </select>
+                </div>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="slider-heavy" class="kiln-range" min="0" max="100" value="85" oninput="updateKammaSim()">
+                <span class="range-readout" id="val-heavy">85</span>
+              </div>
+            </div>
+
+            <!-- 2. Death-Proximate Kamma -->
+            <div class="kamma-control-card">
+              <div class="kamma-control-top">
+                <div class="control-label-group">
+                  <label for="slider-proximate" class="control-label">2. 臨死業（Āsanna）</label>
+                  <span class="control-hint">臨終當下遇緣生起的念頭（供燈、受戒或驚惶怨恨）</span>
+                </div>
+                <div>
+                  <label for="dir-proximate" class="control-hint" style="display:block; margin-bottom: var(--space-xs);">性質趨向</label>
+                  <select id="dir-proximate" class="direction-select" onchange="updateKammaSim()">
+                    <option value="1">供養三寶／正念現前（善）</option>
+                    <option value="-1">驚怖貪戀／瞋恨擾動（惡）</option>
+                  </select>
+                </div>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="slider-proximate" class="kiln-range" min="0" max="100" value="55" oninput="updateKammaSim()">
+                <span class="range-readout" id="val-proximate">55</span>
+              </div>
+            </div>
+
+            <!-- 3. Habitual Kamma -->
+            <div class="kamma-control-card">
+              <div class="kamma-control-top">
+                <div class="control-label-group">
+                  <label for="slider-habitual" class="control-label">3. 慣行業（Āciṇṇa）</label>
+                  <span class="control-hint">每日最習慣的起心動念與行為慣性（決定樹傾方向）</span>
+                </div>
+                <div>
+                  <label for="dir-habitual" class="control-hint" style="display:block; margin-bottom: var(--space-xs);">性質趨向</label>
+                  <select id="dir-habitual" class="direction-select" onchange="updateKammaSim()">
+                    <option value="1">聽經聞法／慈悲供養（善）</option>
+                    <option value="-1">殺生放逸／貪瞋習氣（惡）</option>
+                  </select>
+                </div>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="slider-habitual" class="kiln-range" min="0" max="100" value="60" oninput="updateKammaSim()">
+                <span class="range-readout" id="val-habitual">60</span>
+              </div>
+            </div>
+
+            <!-- 4. General Kamma -->
+            <div class="kamma-control-card">
+              <div class="kamma-control-top">
+                <div class="control-label-group">
+                  <label for="slider-general" class="control-label">4. 一般業（Kaṭattā）</label>
+                  <span class="control-hint">吃飯、睡覺等尋常無特別偏重的日常起心動念</span>
+                </div>
+                <div>
+                  <label for="dir-general" class="control-hint" style="display:block; margin-bottom: var(--space-xs);">性質趨向</label>
+                  <select id="dir-general" class="direction-select" onchange="updateKammaSim()">
+                    <option value="1">平淡無記偏善</option>
+                    <option value="-1">平淡無記偏染</option>
+                  </select>
+                </div>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="slider-general" class="kiln-range" min="0" max="30" value="12" oninput="updateKammaSim()">
+                <span class="range-readout" id="val-general">12</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Output: Tilted Tree SVG + Priority Breakdown -->
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="svg-frame">
+              <div class="kicker" id="sim-svg-label">斷根之樹譬喻 · 業強者先即時推演</div>
+              <svg xmlns="http://www.w3.org/2000/svg" class="mind-svg" viewBox="0 0 400 280" role="img" aria-label="傾斜之樹斷根與往生四業方向示意圖">
+                <!-- Left & Right Realm Zones -->
+                <rect x="14" y="16" width="164" height="206" class="svg-fill-washi svg-stroke-linen" stroke-width="1"></rect>
+                <text x="96" y="38" text-anchor="middle" class="svg-text-cinnabar" font-size="11.5" font-weight="600">三塗惡道／苦報邊</text>
+                <text x="96" y="55" text-anchor="middle" class="svg-text-body" font-size="10">怨執 · 宿愧 · 殺業 · 顛倒</text>
+
+                <rect x="222" y="16" width="164" height="206" class="svg-fill-washi svg-stroke-linen" stroke-width="1"></rect>
+                <text x="304" y="38" text-anchor="middle" class="svg-text-moss" font-size="11.5" font-weight="600">人天淨土／覺悟邊</text>
+                <text x="304" y="55" text-anchor="middle" class="svg-text-body" font-size="10">無生 · 供養 · 齋戒 · 聞法</text>
+
+                <!-- Ground line -->
+                <line x1="14" y1="222" x2="386" y2="222" class="svg-stroke-sumi" stroke-width="1.5"></line>
+                <text x="200" y="242" text-anchor="middle" class="svg-text-mono" font-size="10.5">臨終斷根剎那（DEATH THRESHOLD）</text>
+
+                <!-- Dynamic Tree Group pivoting at (200, 222) -->
+                <g id="sim-tree-group" transform="rotate(14 200 222)">
+                  <!-- Trunk -->
+                  <path d="M 195 222 L 197 125 L 203 125 L 205 222 Z" class="svg-fill-ink"></path>
+                  <!-- Canopy -->
+                  <circle cx="200" cy="105" r="34" id="sim-canopy" class="svg-fill-clay svg-stroke-moss" stroke-width="2"></circle>
+                  <path d="M 200 135 L 182 108 M 200 125 L 218 102" class="svg-stroke-sumi" stroke-width="1.5"></path>
+                </g>
+
+                <!-- Severed Root Mark -->
+                <line x1="184" y1="222" x2="216" y2="222" class="svg-stroke-cinnabar" stroke-width="3"></line>
+
+                <!-- Outcome Indicator Banner inside SVG -->
+                <text id="sim-svg-outcome" x="200" y="266" text-anchor="middle" class="svg-text-ink" font-size="12" font-weight="600">主導勝出：重業（惡）</text>
+              </svg>
+            </div>
+
+            <!-- Ranked Strength Bars -->
+            <div class="sub-panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+                <h3 class="sub-panel-title">實際「業強者先」判定結果</h3>
+                <span class="kiln-tag" id="sim-winner-badge">重業勝出</span>
+              </div>
+              <div class="priority-bars" id="sim-bars">
+                <!-- Populated by JS -->
+              </div>
+              <p class="prose-muted" id="sim-explanation" style="margin-top: var(--space-xs);"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Four Classical Cases -->
+    <section class="narrative-section reveal-section" aria-labelledby="sec-4-title">
+      <div class="section-header">
+        <span class="section-index">04 · CANONICAL CASE STUDIES</span>
+        <h2 id="sec-4-title" class="section-title">四則經典公案對照：理論順位與「業強者先」的真實交鋒</h2>
+        <p class="section-lede">經論不空談抽象名詞，而以四位古人的臨終實況，印證四業如何相互覆蓋與接力。</p>
+      </div>
+
+      <div class="interactive-panel">
+        <div class="case-tabs" role="tablist" aria-label="四則往生案例選擇">
+          <button type="button" class="case-selector is-active" role="tab" aria-selected="true" id="case-btn-0" onclick="selectCase(0)">
+            <span class="case-name">一、莫利夫人</span>
+            <span class="case-meta">《大業分別經》· 重業先墮，慣行再升</span>
+          </button>
+          <button type="button" class="case-selector" role="tab" aria-selected="false" id="case-btn-1" onclick="selectCase(1)">
+            <span class="case-name">二、索那長者</span>
+            <span class="case-meta">《大業分別經》· 臨死供燈蓋過殺業</span>
+          </button>
+          <button type="button" class="case-selector" role="tab" aria-selected="false" id="case-btn-2" onclick="selectCase(2)">
+            <span class="case-name">三、摩訶蘭</span>
+            <span class="case-meta">《摩蘭經》· 斜樹斷根依慣行業</span>
+          </button>
+          <button type="button" class="case-selector" role="tab" aria-selected="false" id="case-btn-3" onclick="selectCase(3)">
+            <span class="case-name">四、比羅現那王子</span>
+            <span class="case-meta">《佛說出家功德經》· 一日八關齋戒</span>
+          </button>
+        </div>
+
+        <div id="case-detail-panel" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th scope="col">人物與經據</th>
+              <th scope="col">日常慣行業</th>
+              <th scope="col">臨終關鍵事件</th>
+              <th scope="col">主導勝出業</th>
+              <th scope="col">最終往生去向</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>莫利夫人</strong><br><span class="prose-muted">《大業分別經》</span></td>
+              <td>極善：虔誠供養佛陀與三寶、嚴持八關齋戒，權宜飲酒救廚師獲讚「心戒」。</td>
+              <td>一生隱瞞奴婢出身、未向波斯匿王坦白，臨終深重罪惡感現前。</td>
+              <td>先<strong>重業（惡）</strong><br>七日後<strong>慣行業（善）</strong></td>
+              <td>先墮地獄受苦七日，報盡後隨即往生兜率天見彌勒菩薩。</td>
+            </tr>
+            <tr>
+              <td><strong>索那長者</strong><br><span class="prose-muted">《大業分別經》</span></td>
+              <td>惡業：家養群犬、終生打獵殺生為日常習慣。</td>
+              <td>臨終見所殺動物現前驚怖，其子推至佛陀舍利前供燈發願。</td>
+              <td><strong>臨死業（極強善）</strong></td>
+              <td>臨終供燈之強烈善念蓋過平日殺業，往生天道。</td>
+            </tr>
+            <tr>
+              <td><strong>摩訶蘭</strong><br><span class="prose-muted">《摩蘭經》</span></td>
+              <td>極善：供養三寶、慈悲愛民（亦曾自沉護族），常懷法念。</td>
+              <td>憂慮於喧鬧舍衛城慌亂遇難，恐一念驚慌墮入惡道。</td>
+              <td><strong>慣行業（善）</strong></td>
+              <td>佛以「斜樹斷根」喻其日常善業已深傾淨方，必不墮惡趣。</td>
+            </tr>
+            <tr>
+              <td><strong>比羅現那王子</strong><br><span class="prose-muted">《佛說出家功德經》</span></td>
+              <td>散亂：毗舍離國王族，沉迷五欲歌舞，無修行慣性。</td>
+              <td>佛遣阿難告其七日後必墮地獄；王子最後一日精進受持「八關齋戒」。</td>
+              <td><strong>臨死業（清淨齋戒）</strong></td>
+              <td>以一日一夜八關齋戒收攝六根、觀照本心，免墮地獄而升天道。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5: Practical Cultivation & Persistence Checklist -->
+    <section class="narrative-section reveal-section" aria-labelledby="sec-5-title">
+      <div class="section-header">
+        <span class="section-index">05 · DAILY CULTIVATION</span>
+        <h2 id="sec-5-title" class="section-title">把覺照鍛造成「慣行業」：莫待臨終始覓船</h2>
+        <p class="section-lede">「如救頭然，但念無常，慎勿放逸」——趁此身清醒時修正心樹的傾斜方向，才是穩妥的解脫之路。</p>
+      </div>
+
+      <p class="prose">
+        綜觀四則案例，莫利夫人雖因慣行業深厚而於七日後得救，但墜入地獄七日仍極其險峻；索那長者與比羅現那王子能靠臨死業逆轉，則需極具智慧的善知識在旁提點，實非人人可得。臨終之際色身劇痛、神經敏銳，乃至親友一句無心的哀勸（「純情即墮」），都可能翻攪第七識的貪戀與恐懼。
+      </p>
+      <p class="prose">
+        因此，體佛法師反覆叮囑：佛法不在儀式的表象，而在「聽經聞法不斷薰習、於日常行住坐臥中認出緣起性空」。以下整理自第二十七講的六項修持觀照，供您逐一檢視自己當下的「心樹傾斜度」。
+      </p>
+
+      <div class="interactive-panel">
+        <div class="status-banner">
+          <div>
+            <div class="kicker" style="margin-bottom: 2px;">日常慣行業觀照紀錄（自動保存）</div>
+            <div id="checklist-summary" style="font-family: var(--font-headline); font-weight: 600; font-size: 1.125rem;">已觀照實踐 0 / 6 項 · 尚待開始累積善法慣性</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="kiln-btn" id="btn-reset-checklist" onclick="resetChecklist(this)">重設觀照紀錄</button>
+          </div>
+        </div>
+
+        <div class="checklist-grid" id="cultivation-checklist">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="inline-feedback" id="checklist-feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Sources Note -->
+    <footer class="sources-footer">
+      <div class="kicker">資料來源與典據說明</div>
+      <p style="margin: 0;">
+        本互動專題內容完整整理自筆記《往生四業析要》，以及體佛法師於賢首禪苑講述之《南宗頓教最上大乘摩訶般若波羅蜜經》第27講（六祖壇經敦煌本）講座逐字稿；文中所引經典與論典包括傅大士《心王銘》、《六祖法寶壇經》敦煌本〈疑問品〉、《大乘起信論》、《阿毗達摩論》、《大業分別經》、《摩蘭經》、《佛說出家功德經》、《維摩詰經》、《大智度論》及老子《道德經》第25章。
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const MIND_LENSES = [
+      {
+        title: `真如二義：為何「空」與「不空」必須同時成立？`,
+        leftLabel: `如實空（本性空 · 無自性）`,
+        leftBody: `《大乘起信論》言真如「不生不滅、究竟平等、離文字言語心緣相」，並特別點出「如實空」。正因為心性沒有固定不變的自性（古譯「本無」），猶如一張空白畫紙或一座空曠的講堂，才不會被單一形態死死占滿，也才能在緣滅時不隨四季凋零。`,
+        rightLabel: `如實不空（緣起現 · 妙用生）`,
+        rightBody: `若誤以為「空」就是死寂什麼都沒有，便錯失了「如實不空」。正因本體是空，才得以隨順因緣變現萬象——「心如工畫師，能畫諸世間」。空白畫紙能畫出淨土，也能畫出地獄；講堂空曠，每週才能迎來不同因緣的聽眾。`,
+        takeaway: `結論：緣起不離性空，性空不離緣起；「色不異空，空不異色」即是心王的真實運作。`
+      },
+      {
+        title: `外道「神我」與佛法「心王」的根本分界`,
+        leftLabel: `婆羅門教神我／梵我論（常一主宰）`,
+        leftBody: `認為內心深處住著一個永恆不變、與我同住同起的主宰者（神我）。若學佛人也認定「我有一個永恆不變的真心或心王」，在見地上便落入了外道陷阱，與佛陀在《金剛經》宣說的「無我相、通達無我者即真菩薩」產生根本矛盾。`,
+        rightLabel: `佛法心王論（條件所成 · 緣起無我）`,
+        rightBody: `「王」非單獨一人所能成：世間國王必依丞相、太尉、御史、土地與人民等條件共構。心王亦然，它是條件聚合的動態展現——心性本空，依緣而現。正因「非神我」，凡夫遇善緣可轉凡成聖，不必永困迷途。`,
+        takeaway: `結論：世間人九成誤認佛性「永恆不變」，第27講的核心正是突破此關，從「有主宰」轉入「無主宰而隨緣作主」。`
+      },
+      {
+        title: `傅大士《心王銘》會通《道德經》第25章`,
+        leftLabel: `傅大士《心王銘》（南北朝）`,
+        leftBody: `「觀心空王…先天地，無形本寂寥，為萬象主，不逐四時凋；夜夜抱佛眠，朝朝還共起，語默共居止，如身影相似。」此處所謂與我們寸步不離的「佛」，正是無形無相、先天地而有、能變現萬象的緣起性空心王。`,
+        rightLabel: `老子《道德經》第25章`,
+        rightBody: `「有物混成，先天地生，寂兮寥兮，獨立而不改，周行而不殆，可以為天地母；吾不知其名，強字之曰道。」佛法傳入中土前，中土已有如此圓融至高的體悟：寂寥無相、周行不息而為天地母者，方便稱「道」，入禪宗則稱「佛」與「自性」。`,
+        takeaway: `結論：無論稱「道」、稱「佛母」（如準提、尊勝佛母，表諸佛之本源空性），或稱「本自清淨」，所指皆同一顆不住相的本心。`
+      },
+      {
+        title: `黃庭堅「桂花香」公案與「心性雖空，貪瞋體實」`,
+        leftLabel: `性相一如：離波浪無以見大海`,
+        leftBody: `晦堂法師不向黃庭堅說高深義理，只問：「能聞到桂花香的人是誰？」黃庭堅因而開悟。凡夫看波浪只是波浪，智者看波浪即見大海——波浪是千變萬化的緣起相，大海是不生不滅的性空體；離開日常六根對境的「相」，無處可覓佛「性」。`,
+        rightLabel: `警策：心性雖空，貪瞋體實`,
+        rightBody: `傅大士緊接著痛切勸誡：「剎那造作，還作漂沉。」雖說眾生本是佛、本性是空，但只要第七識末那「我執」當道，妄想分別執著就會在緣起中化為實實在在的痛苦（貪瞋體實）。切不可口頭說空，卻在惡緣中放縱造業。`,
+        takeaway: `結論：既然能以緣起變凡，就能以緣起變佛；透過「念念覺察、返妄歸源」，在相中見性而不被相轉。`
+      }
+    ];
+
+    const CITY_NODES = [
+      {
+        id: `ten_evils`,
+        label: `十惡 ↔ 十萬`,
+        sub: `除十惡即行十萬`,
+        deluded: `迷人執著「身口意十惡」與對立分別，覺得西方極樂遠在十萬億佛土之外，只能仰望外求。`,
+        awakened: `「除十惡，即行十萬」：當下止息十惡、行十善而入不二直心，十萬里路已在一念間跨越。`
+      },
+      {
+        id: `eight_wrongs`,
+        label: `八邪 ↔ 八千`,
+        sub: `無八邪即過八千`,
+        deluded: `心隨世間利衰毀譽稱譏苦樂「八風」飄搖，處處生起是非善惡計較，心被八邪所縛。`,
+        awakened: `「無八邪，即過八千」：如陳惠明「不思善、不思惡」，不落二元對立，當下即是直心道場。`
+      },
+      {
+        id: `sumeru`,
+        label: `人我 ↔ 須彌`,
+        sub: `無人我須彌自倒`,
+        deluded: `「人我是須彌」：第七識堅固的我執與自尊傲慢，宛如高聳入雲的須彌山，擋住本心光明。`,
+        awakened: `「無人我，須彌自倒」：一旦看破五蘊皆緣起無我，巍峨的我慢高山頃刻崩解。`
+      },
+      {
+        id: `ocean_waves`,
+        label: `邪心煩惱 ↔ 海浪`,
+        sub: `除邪心煩惱波滅`,
+        deluded: `「邪心是海水，煩惱是波浪」：妄想分別掀起無休止的情緒巨浪，把心城淹沒於苦海之中。`,
+        awakened: `「除邪心海水竭，煩惱無波浪滅」：停止以邪心攪動緣起，海面歸於澄明，萬象照見如鏡。`
+      },
+      {
+        id: `three_poisons`,
+        label: `毒龍三毒 ↔ 地獄`,
+        sub: `毒害除三毒消滅`,
+        deluded: `「毒心是惡龍，塵勞是魚鼈，虛妄是鬼神，三毒是地獄」：地獄並非閻羅王強加，乃貪瞋癡重業自現之相。`,
+        awakened: `「自心地上覺性如來，放大智慧光明，照耀六門清淨…三毒若除，地獄一時消滅，內外明徹，不異西方。」`
+      },
+      {
+        id: `bodhisattvas`,
+        label: `四德 ↔ 聖眾`,
+        sub: `慈悲喜捨即觀音勢至`,
+        deluded: `以為觀音、勢至、釋迦、彌勒皆在遙遠他方，自己只是無力凡夫，終日惶恐等待外在救拔。`,
+        awakened: `「慈悲即是觀音，喜捨名為勢至，能淨即是釋迦，平直即是彌勒」：自性悟時，聖眾德行本在心中現前。`
+      }
+    ];
+
+    const KAMMA_PRESETS = {
+      theory: {
+        label: `理論順位常態`,
+        heavy: 85, dirHeavy: `-1`,
+        proximate: 55, dirProximate: `1`,
+        habitual: 60, dirHabitual: `1`,
+        general: 12, dirGeneral: `1`,
+        note: `依《阿毗達摩論》一般理論順序：距離臨終之門最近者為「重業 → 臨死業 → 慣行業 → 一般業」。若重業極強（85），即便慣行向善（60），臨終仍會優先被重業牽引。`
+      },
+      mallika: {
+        label: `莫利夫人情境`,
+        heavy: 92, dirHeavy: `-1`,
+        proximate: 25, dirProximate: `1`,
+        habitual: 88, dirHabitual: `1`,
+        general: 10, dirGeneral: `1`,
+        note: `莫利夫人一生供養佛陀、嚴持淨戒（善慣行業高達88），但臨終憶及長期隱瞞奴婢身世的深重罪惡感（重業92）先現前，致先墮地獄七日；七日苦報盡後，強大的善慣行業隨即接手，往生兜率天見彌勒菩薩。`
+      },
+      sona: {
+        label: `索那長老情境`,
+        heavy: 15, dirHeavy: `-1`,
+        proximate: 94, dirProximate: `1`,
+        habitual: 76, dirHabitual: `-1`,
+        general: 10, dirGeneral: `1`,
+        note: `索那長者一生以獵犬殺生為常態（惡慣行業76），臨終見諸動物現前驚怖；幸得孝子推至佛陀舍利前供燈發願，生起極其猛利的善「臨死業（94）」，遂依「業強者先」蓋過殺業而往生天道。`
+      },
+      mahanama: {
+        label: `摩訶蘭情境`,
+        heavy: 10, dirHeavy: `1`,
+        proximate: 20, dirProximate: `-1`,
+        habitual: 86, dirHabitual: `1`,
+        general: 12, dirGeneral: `1`,
+        note: `摩訶蘭一生供養三寶、慈悲愛民（善慣行業86），雖擔憂在喧鬧舍衛城遇難慌亂（輕微負面臨死業20），然重業與臨死業皆不強烈。佛陀以「斜樹斷根必倒向所傾處」喻之：最終由平日穩固的慣行業決定去向。`
+      },
+      bilohita: {
+        label: `比羅現那王子情境`,
+        heavy: 20, dirHeavy: `-1`,
+        proximate: 90, dirProximate: `1`,
+        habitual: 65, dirHabitual: `-1`,
+        general: 10, dirGeneral: `-1`,
+        note: `比羅現那王子平日沉迷五欲（惡慣行業65），七日後將墮地獄；經阿難尊者點化，於最後一日真誠受持「一日一夜八關齋戒」，以此極清淨的善「臨死業（90）」勝出，遂免墮地獄而往生天道。`
+      }
+    };
+
+    const CASES_DATA = [
+      {
+        name: `莫利夫人（Queen Mallikā）`,
+        source: `《大業分別經》`,
+        habitual: `一生虔誠供養佛陀與僧團，恪守八關齋戒（連國王贈送的瓔珞都因守戒不肯穿戴）；某次波斯匿王怒欲斬殺廚師，她甚至權宜端酒與王共飲以平息殺機，獲佛陀讚歎為真「心戒」。`,
+        trigger: `她原本是釋迦族摩訶蘭家族奴婢所生之女，被權充王室貴女嫁予波斯匿王。面對深愛自己的國王，她始終缺乏勇氣坦白身世，這份長年的隱瞞與愧疚成了心中最沉重的結。`,
+        kammaFlow: `臨終時「重業（罪惡感）」最先現前，壓過平日殊勝的供養善行 → 先墮地獄受苦七日；七日苦報銷盡後，生前極為強大的「慣行業（供養三寶、慈悲護生）」立即湧現主導。`,
+        outcome: `先墮地獄七日，隨即轉生兜率天親見彌勒菩薩。`,
+        lesson: `勿把未解的心結或羞愧覆藏於心底，免得成為臨終「重業」；真懺悔是不復取、不復作，於佛前發露、了知緣起性空而放下執著。`
+      },
+      {
+        name: `索那長者（Elder Soṇa）`,
+        source: `《大業分別經》`,
+        habitual: `家中蓄養大批獵犬，終生以打獵殺生為日常慣習；每逢獵物受傷逃竄，即放狗咬回，殺業極重。`,
+        trigger: `臨命終時，往昔所殺的飛禽走獸與獵犬相繼在神識前顯現，令他極度驚惶恐懼，自覺必墮地獄。其子極具智慧，立刻將病重的父親推至佛陀舍利塔前，手捧明燈代父供養佛陀，導引其心歸向光明。`,
+        kammaFlow: `平日「慣行業」雖屬殺生惡道，但臨終一刻因驚懼求救而生起極其專注、猛利的佛前供燈「臨死業（善）」，強度遠超平日習慣。`,
+        outcome: `依「業強者先」法則，臨終供燈之善業蓋過殺業，當下往生天道。`,
+        lesson: `臨終善知識與善緣助念、供燈的力量極為殊勝，能截斷驚怖相續；然而臨死之際身心脆弱，此種勝緣可遇不可求，仍應趁早轉化慣行業（如講座中亦舉廣化律師因昔日軍中殺雞食肉，出家精勤懺悔仍感果報之公案相印證）。`
+      },
+      {
+        name: `摩訶蘭（Mahānāma）`,
+        source: `《摩蘭經》`,
+        habitual: `淨飯王涅槃後代掌迦毗羅衛國政（亦見於琉璃王屠城時，將長髮繫於河底枯木自沉，以自身溺斃時間換取三萬族人逃生之大悲願），平日恭敬供養三寶、慈悲為懷。`,
+        trigger: `某次行經極為喧鬧擁擠的舍衛城，見人車牛馬穿梭紛雜，心生厭煩惶亂；他擔憂若自己就在這般心神不寧的時刻意外亡故，豈非會隨這念慌亂墮入三惡道？`,
+        kammaFlow: `既無特殊惡性「重業」，亦無致命「臨死業」；佛陀問他：「一棵早已向東方傾斜的大樹，若從根部斬斷，會倒向何方？」摩訶蘭答：「必倒向其所傾斜之東方。」`,
+        outcome: `佛陀印證其必隨長期穩固累積的「慣行業（善）」倒向善趣與解脫，無須為一時喧囂恐懼。`,
+        lesson: `修行即是每日微調心樹傾斜的角度。只要平日聽經聞法、修十善與正念成為習慣，臨終便如斜樹斷根，自然倒向淨土光明。`
+      },
+      {
+        name: `比羅現那王子（Prince Bilohita）`,
+        source: `《佛說出家功德經》`,
+        habitual: `身處印度當時唯一的共和城邦毗舍離（亦是維摩詰居士故鄉及《藥師經》宣說處），身為王族卻終日沉迷歌舞美酒與五欲享樂，毫無修道慣性。`,
+        trigger: `佛陀入城托鉢聞其奢靡樂音，以天眼見其七日後必命終墮地獄，特遣同為王族出身、音聲柔軟的阿難尊者前往告誡。王子雖求先續享五欲六日，但於第七日如約捨離諸欲，專誠受持「一日一夜八關齋戒」。`,
+        kammaFlow: `原本極度缺乏善法慣行業，但第七日受持八關齋戒（不殺盜淫妄酒、不坐臥高廣大床、不塗香鬘歌舞、過午不食）並藉此攝心觀照不動本心，形成極清淨猛利的「臨死業」。`,
+        outcome: `此一日一夜出家齋戒功德力極強，令其免墮地獄而往生天道。`,
+        lesson: `八關齋戒看似外在八條禁約，實則是透過截斷六根塵勞（緣起控制）來照見本心空性（如實空）；即便僅有一日一夜的決心與實踐，亦能扭轉命運。`
+      }
+    ];
+
+    const CULTIVATION_ITEMS = [
+      {
+        id: `c1`,
+        title: `破除「神我」執見，觀心即是緣起性空`,
+        desc: `覺察自己是否把「真心／佛性」想像成永恆不變的小我主宰；提醒自己心性本空，唯有隨善緣起方能轉凡成聖。`
+      },
+      {
+        id: `c2`,
+        title: `不藏宿愧，當下發露懺悔「不復作」`,
+        desc: `借鏡莫利夫人公案，不把未解的罪疚感或怨恨留到臨終成為「重業」；遇過錯即於佛前坦然發露，了知罪相緣起無生而放下。`
+      },
+      {
+        id: `c3`,
+        title: `八風吹拂時，察覺第七識「我執」運作`,
+        desc: `面對讚歎、毀謗、得意或委屈時，先停一拍辨識「痛與不平來自第七識我執」，練習不落善惡對立，修習「無八邪」。`
+      },
+      {
+        id: `c4`,
+        title: `於相中見性，在日常生活行「心戒」`,
+        desc: `不將修行與生活切割——看波浪即見大海，於飲食、工作、持戒（如八關齋戒精神）中攝收六根，不執著外相死板形式。`
+      },
+      {
+        id: `c5`,
+        title: `每日不斷薰習正法，鞏固善法「慣行業」`,
+        desc: `銘記「誦經得聰明，見性須明理」；每日定時聽經思惟或持名觀照，勿令間斷，讓心樹長期穩穩傾斜於覺悟方向。`
+      },
+      {
+        id: `c6`,
+        title: `預作生死觀照，不被「純情即墮」所轉`,
+        desc: `思惟「生死在呼吸間」，練習看淡對世間名利與六親情執的抓緊；知曉臨終所現諸相皆是「萬法唯心光」，安住本心即生淨土。`
+      }
+    ];
+
+    let currentMindLens = 0;
+    let currentCityMode = `deluded`;
+    let currentCityNodeId = `ten_evils`;
+    let currentCaseIdx = 0;
+    let checkedItems = {};
+    let simState = {
+      preset: `theory`,
+      heavy: 85,
+      dirHeavy: `-1`,
+      proximate: 55,
+      dirProximate: `1`,
+      habitual: 60,
+      dirHabitual: `1`,
+      general: 12,
+      dirGeneral: `1`
+    };
+
+    function selectMindLens(idx) {
+      currentMindLens = idx;
+      for (let i = 0; i < MIND_LENSES.length; i++) {
+        const btn = document.getElementById(`lens-btn-${i}`);
+        if (btn) {
+          const active = i === idx;
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-selected`, active ? `true` : `false`);
+        }
+      }
+      renderMindLens();
+    }
+
+    function renderMindLens() {
+      const container = document.getElementById(`mind-lens-content`);
+      if (!container) return;
+      const item = MIND_LENSES[currentMindLens];
+      if (!item) return;
+
+      container.innerHTML = `
+        <div style="display: grid; gap: var(--space-md);">
+          <h3 class="sub-panel-title">${item.title}</h3>
+          <div class="comparison-pair">
+            <div class="lens-box">
+              <span class="lens-label">${item.leftLabel}</span>
+              <p class="prose-muted" style="color: var(--on-surface);">${item.leftBody}</p>
+            </div>
+            <div class="lens-box lens-box--cinnabar">
+              <span class="lens-label">${item.rightLabel}</span>
+              <p class="prose-muted" style="color: var(--on-surface);">${item.rightBody}</p>
+            </div>
+          </div>
+          <div class="washi-card washi-card--moss" style="background: var(--background);">
+            <p class="note" style="color: var(--on-surface);">${item.takeaway}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function setCityMode(mode) {
+      currentCityMode = mode;
+      const deludedBtn = document.getElementById(`city-mode-deluded`);
+      const awakenedBtn = document.getElementById(`city-mode-awakened`);
+      if (deludedBtn) deludedBtn.classList.toggle(`is-active`, mode === `deluded`);
+      if (awakenedBtn) awakenedBtn.classList.toggle(`is-active`, mode === `awakened`);
+      renderCityDiagram();
+      renderCityDetail();
+    }
+
+    function selectCityNode(nodeId) {
+      currentCityNodeId = nodeId;
+      renderCityNodeButtons();
+      renderCityDetail();
+    }
+
+    function renderCityNodeButtons() {
+      const container = document.getElementById(`city-node-buttons`);
+      if (!container) return;
+      container.innerHTML = CITY_NODES.map(n => `
+        <button type="button" class="city-node-btn ${n.id === currentCityNodeId ? `is-active` : ``}" onclick="selectCityNode('${n.id}')">
+          <span class="node-head">${n.label}</span>
+          <span class="node-sub">${n.sub}</span>
+        </button>
+      `).join(``);
+    }
+
+    function renderCityDetail() {
+      const box = document.getElementById(`city-detail-box`);
+      if (!box) return;
+      const node = CITY_NODES.find(n => n.id === currentCityNodeId) || CITY_NODES[0];
+      const isAwakened = currentCityMode === `awakened`;
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+          <h3 class="sub-panel-title">${node.label} · ${node.sub}</h3>
+          <span class="kiln-tag ${isAwakened ? `` : `kiln-tag--cinnabar`}">${isAwakened ? `自性悟 · 淨土視角` : `自性迷 · 眾生視角`}</span>
+        </div>
+        <p class="prose-muted" style="color: var(--on-surface);">
+          ${isAwakened ? node.awakened : node.deluded}
+        </p>
+      `;
+    }
+
+    function renderCityDiagram() {
+      const isAwakened = currentCityMode === `awakened`;
+      const caption = document.getElementById(`city-svg-caption`);
+      const sumeru = document.getElementById(`svg-sumeru`);
+      const waves = document.getElementById(`svg-waves`);
+      const waves2 = document.getElementById(`svg-waves-2`);
+      const coreTitle = document.getElementById(`svg-core-title`);
+      const coreSub = document.getElementById(`svg-core-sub`);
+      const bottomStatus = document.getElementById(`svg-bottom-status`);
+      const kingCore = document.getElementById(`svg-king-core`);
+
+      if (caption) {
+        caption.textContent = isAwakened
+          ? `心城圖譜 · 自性悟：須彌自倒，六門清淨`
+          : `心城圖譜 · 自性迷：七識我執起浪`;
+      }
+      if (sumeru) {
+        sumeru.setAttribute(`opacity`, isAwakened ? `0.15` : `1`);
+      }
+      if (waves) {
+        waves.setAttribute(`d`, isAwakened ? `M 85 262 L 335 262` : `M 85 258 Q 116 244 147 258 T 210 258 T 273 258 T 335 258`);
+        waves.setAttribute(`class`, isAwakened ? `svg-stroke-moss` : `svg-stroke-cinnabar`);
+      }
+      if (waves2) {
+        waves2.setAttribute(`d`, isAwakened ? `M 85 276 L 335 276` : `M 85 274 Q 116 260 147 274 T 210 274 T 273 274 T 335 274`);
+        waves2.setAttribute(`class`, isAwakened ? `svg-stroke-moss` : `svg-stroke-cinnabar`);
+      }
+      if (kingCore) {
+        kingCore.setAttribute(`class`, isAwakened ? `svg-fill-paper svg-stroke-moss` : `svg-fill-paper svg-stroke-cinnabar`);
+      }
+      if (coreTitle) {
+        coreTitle.textContent = isAwakened ? `覺性如來` : `人我須彌`;
+      }
+      if (coreSub) {
+        coreSub.textContent = isAwakened ? `六門清淨` : `三毒熾盛`;
+        coreSub.setAttribute(`class`, isAwakened ? `svg-text-moss` : `svg-text-cinnabar`);
+      }
+      if (bottomStatus) {
+        bottomStatus.textContent = isAwakened
+          ? `內外明徹，十萬八千當下跨越，不異西方`
+          : `若不自淨其心，西方遠在十萬八千之外`;
+        bottomStatus.setAttribute(`class`, isAwakened ? `svg-text-moss` : `svg-text-cinnabar`);
+      }
+    }
+
+    function applyKammaPreset(presetKey) {
+      const p = KAMMA_PRESETS[presetKey];
+      if (!p) return;
+      simState = {
+        preset: presetKey,
+        heavy: p.heavy,
+        dirHeavy: p.dirHeavy,
+        proximate: p.proximate,
+        dirProximate: p.dirProximate,
+        habitual: p.habitual,
+        dirHabitual: p.dirHabitual,
+        general: p.general,
+        dirGeneral: p.dirGeneral
+      };
+
+      const sliderHeavy = document.getElementById(`slider-heavy`);
+      const dirHeavy = document.getElementById(`dir-heavy`);
+      const sliderProximate = document.getElementById(`slider-proximate`);
+      const dirProximate = document.getElementById(`dir-proximate`);
+      const sliderHabitual = document.getElementById(`slider-habitual`);
+      const dirHabitual = document.getElementById(`dir-habitual`);
+      const sliderGeneral = document.getElementById(`slider-general`);
+      const dirGeneral = document.getElementById(`dir-general`);
+
+      if (sliderHeavy) sliderHeavy.value = p.heavy;
+      if (dirHeavy) dirHeavy.value = p.dirHeavy;
+      if (sliderProximate) sliderProximate.value = p.proximate;
+      if (dirProximate) dirProximate.value = p.dirProximate;
+      if (sliderHabitual) sliderHabitual.value = p.habitual;
+      if (dirHabitual) dirHabitual.value = p.dirHabitual;
+      if (sliderGeneral) sliderGeneral.value = p.general;
+      if (dirGeneral) dirGeneral.value = p.dirGeneral;
+
+      updatePresetButtons(presetKey);
+      renderKammaSim(p.note);
+      persistAppState();
+    }
+
+    function updatePresetButtons(activeKey) {
+      const keys = [`theory`, `mallika`, `sona`, `mahanama`, `bilohita`];
+      keys.forEach(k => {
+        const btn = document.getElementById(`preset-${k}`);
+        if (btn) btn.classList.toggle(`is-active`, k === activeKey);
+      });
+    }
+
+    function updateKammaSim() {
+      const sliderHeavy = document.getElementById(`slider-heavy`);
+      const dirHeavy = document.getElementById(`dir-heavy`);
+      const sliderProximate = document.getElementById(`slider-proximate`);
+      const dirProximate = document.getElementById(`dir-proximate`);
+      const sliderHabitual = document.getElementById(`slider-habitual`);
+      const dirHabitual = document.getElementById(`dir-habitual`);
+      const sliderGeneral = document.getElementById(`slider-general`);
+      const dirGeneral = document.getElementById(`dir-general`);
+
+      simState = {
+        preset: `custom`,
+        heavy: sliderHeavy ? Number(sliderHeavy.value) : 50,
+        dirHeavy: dirHeavy ? dirHeavy.value : `-1`,
+        proximate: sliderProximate ? Number(sliderProximate.value) : 50,
+        dirProximate: dirProximate ? dirProximate.value : `1`,
+        habitual: sliderHabitual ? Number(sliderHabitual.value) : 50,
+        dirHabitual: dirHabitual ? dirHabitual.value : `1`,
+        general: sliderGeneral ? Number(sliderGeneral.value) : 10,
+        dirGeneral: dirGeneral ? dirGeneral.value : `1`
+      };
+
+      updatePresetButtons(`custom`);
+      renderKammaSim(null);
+      persistAppState();
+    }
+
+    function renderKammaSim(presetNote) {
+      const valHeavy = document.getElementById(`val-heavy`);
+      const valProximate = document.getElementById(`val-proximate`);
+      const valHabitual = document.getElementById(`val-habitual`);
+      const valGeneral = document.getElementById(`val-general`);
+
+      if (valHeavy) valHeavy.textContent = simState.heavy;
+      if (valProximate) valProximate.textContent = simState.proximate;
+      if (valHabitual) valHabitual.textContent = simState.habitual;
+      if (valGeneral) valGeneral.textContent = simState.general;
+
+      // Theoretical priority order vs "Stronger Kamma Precedes" (業強者先)
+      const list = [
+        { key: `heavy`, name: `重業`, theoryRank: 1, val: simState.heavy, dir: Number(simState.dirHeavy) },
+        { key: `proximate`, name: `臨死業`, theoryRank: 2, val: simState.proximate, dir: Number(simState.dirProximate) },
+        { key: `habitual`, name: `慣行業`, theoryRank: 3, val: simState.habitual, dir: Number(simState.dirHabitual) },
+        { key: `general`, name: `一般業`, theoryRank: 4, val: simState.general, dir: Number(simState.dirGeneral) }
+      ];
+
+      // Determine winner by strength ("業強者先"); tie-breaker follows Abhidharma theoretical priority
+      const sorted = [...list].sort((a, b) => {
+        if (b.val !== a.val) return b.val - a.val;
+        return a.theoryRank - b.theoryRank;
+      });
+      const winner = sorted[0];
+      const runnerUp = sorted[1];
+
+      // Compute tree lean angle: primarily driven by Habitual Kamma tilt, pulled sharply at root severance by Winner
+      const habitualTilt = (simState.habitual / 100) * 26 * Number(simState.dirHabitual);
+      const winnerPull = (winner.val / 100) * 44 * winner.dir;
+      const finalAngle = Math.max(-52, Math.min(52, Math.round(habitualTilt * 0.35 + winnerPull * 0.85)));
+
+      const treeGroup = document.getElementById(`sim-tree-group`);
+      const canopy = document.getElementById(`sim-canopy`);
+      const svgOutcome = document.getElementById(`sim-svg-outcome`);
+      const badge = document.getElementById(`sim-winner-badge`);
+      const barsEl = document.getElementById(`sim-bars`);
+      const expEl = document.getElementById(`sim-explanation`);
+
+      if (treeGroup) {
+        treeGroup.setAttribute(`transform`, `rotate(${finalAngle} 200 222)`);
+      }
+      if (canopy) {
+        canopy.setAttribute(`class`, winner.dir > 0 ? `svg-fill-clay svg-stroke-moss` : `svg-fill-clay svg-stroke-cinnabar`);
+      }
+      if (svgOutcome) {
+        const dirText = winner.dir > 0 ? `善（人天／淨土方）` : `惡（三塗／苦報方）`;
+        svgOutcome.textContent = `業強者先勝出：${winner.name}（強度 ${winner.val}）→ 倒向${dirText}`;
+        svgOutcome.setAttribute(`class`, winner.dir > 0 ? `svg-text-moss` : `svg-text-cinnabar`);
+      }
+      if (badge) {
+        badge.textContent = `${winner.name}${winner.dir > 0 ? `（善）` : `（惡）`}勝出`;
+        badge.className = winner.dir > 0 ? `kiln-tag` : `kiln-tag kiln-tag--cinnabar`;
+      }
+
+      if (barsEl) {
+        barsEl.innerHTML = list.map(item => {
+          const isWinner = item.key === winner.key;
+          const fillClass = item.dir < 0 ? `bar-fill bar-fill--cinnabar` : (isWinner ? `bar-fill` : `bar-fill bar-fill--ink`);
+          return `
+            <div class="priority-bar-row">
+              <span style="font-weight: ${isWinner ? `600` : `400`}; color: ${isWinner ? `var(--on-surface)` : `var(--on-surface-variant)`};">
+                ${item.theoryRank}. ${item.name}
+              </span>
+              <div class="bar-track" aria-hidden="true">
+                <div class="${fillClass}" style="width: ${item.val}%;"></div>
+              </div>
+              <span class="range-readout" style="font-size: 0.8125rem;">
+                ${item.dir > 0 ? `＋` : `－`}${item.val}
+              </span>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      if (expEl) {
+        if (presetNote) {
+          expEl.textContent = presetNote;
+        } else {
+          let customNote = `當前以「${winner.name}（強度 ${winner.val}）」最強而率先牽引臨終去向。`;
+          if (winner.key === `heavy` && winner.dir < 0 && sorted.find(x => x.key === `habitual` && x.val >= 70 && x.dir > 0)) {
+            customNote += ` 注意：此情境正與莫利夫人相似——雖有強大善慣行業（${simState.habitual}），仍須先承受重業果報，待重業銷盡後方轉回善趣。`;
+          } else if (winner.key === `proximate` && winner.dir > 0 && simState.habitual >= 50 && Number(simState.dirHabitual) < 0) {
+            customNote += ` 此情境類似索那長老或比羅現那王子：臨死業的極強善緣暫時蓋過了平日慣性；然若欠缺臨終殊勝助緣，平日慣行仍極為危險。`;
+          } else if (winner.key === `habitual`) {
+            customNote += ` 在重業與臨死業皆未壓倒性勝出時，決定去向的正是長期累積的「慣行業」，如斜樹斷根必倒向其傾斜處。`;
+          } else {
+            customNote += ` 其次為「${runnerUp.name}（強度 ${runnerUp.val}）」。`;
+          }
+          expEl.textContent = customNote;
+        }
+      }
+    }
+
+    function selectCase(idx) {
+      currentCaseIdx = idx;
+      for (let i = 0; i < CASES_DATA.length; i++) {
+        const btn = document.getElementById(`case-btn-${i}`);
+        if (btn) {
+          const active = i === idx;
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-selected`, active ? `true` : `false`);
+        }
+      }
+      renderCaseDetail();
+    }
+
+    function renderCaseDetail() {
+      const panel = document.getElementById(`case-detail-panel`);
+      if (!panel) return;
+      const c = CASES_DATA[currentCaseIdx];
+      if (!c) return;
+
+      panel.innerHTML = `
+        <div style="display: grid; gap: var(--space-md);">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:var(--space-sm); border-bottom: var(--rule-linen); padding-bottom: var(--space-sm);">
+            <h3 class="sub-panel-title" style="font-size: 1.375rem;">${c.name}</h3>
+            <span class="kiln-tag">典據出處：${c.source}</span>
+          </div>
+          <div class="comparison-pair">
+            <div class="lens-box">
+              <span class="lens-label">一、生平與日常慣行業</span>
+              <p class="prose-muted" style="color: var(--on-surface);">${c.habitual}</p>
+            </div>
+            <div class="lens-box lens-box--cinnabar">
+              <span class="lens-label">二、臨終轉折與觸發業緣</span>
+              <p class="prose-muted" style="color: var(--on-surface);">${c.trigger}</p>
+            </div>
+          </div>
+          <div class="comparison-pair">
+            <div class="washi-card" style="background: var(--background);">
+              <span class="card-kicker">三、業強者先運作實況</span>
+              <p class="note" style="color: var(--on-surface);">${c.kammaFlow}</p>
+            </div>
+            <div class="washi-card washi-card--moss" style="background: var(--background);">
+              <span class="card-kicker">四、最終結果與修行啟示</span>
+              <p class="note" style="color: var(--secondary); font-weight: 600;">去向：${c.outcome}</p>
+              <p class="note" style="color: var(--on-surface);">${c.lesson}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`cultivation-checklist`);
+      if (!container) return;
+
+      container.innerHTML = CULTIVATION_ITEMS.map(item => {
+        const checked = !!checkedItems[item.id];
+        return `
+          <label class="check-item ${checked ? `is-checked` : ``}" for="chk-${item.id}">
+            <input type="checkbox" id="chk-${item.id}" ${checked ? `checked` : ``} onchange="toggleChecklistItem('${item.id}', this.checked)">
+            <div>
+              <span class="check-title">${item.title}</span>
+              <span class="check-desc">${item.desc}</span>
+            </div>
+          </label>
+        `;
+      }).join(``);
+
+      updateChecklistSummary();
+    }
+
+    function toggleChecklistItem(id, isChecked) {
+      checkedItems[id] = isChecked;
+      const resetBtn = document.getElementById(`btn-reset-checklist`);
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `重設觀照紀錄`;
+      }
+      renderChecklist();
+      persistAppState();
+    }
+
+    function updateChecklistSummary() {
+      const count = CULTIVATION_ITEMS.filter(it => !!checkedItems[it.id]).length;
+      const total = CULTIVATION_ITEMS.length;
+      const summaryEl = document.getElementById(`checklist-summary`);
+      const feedbackEl = document.getElementById(`checklist-feedback`);
+
+      let stage = `尚待開始累積善法慣性`;
+      if (count >= 1 && count <= 2) {
+        stage = `初具覺照種子，宜持續聽經薰習`;
+      } else if (count >= 3 && count <= 4) {
+        stage = `心樹已見向善傾斜，切忌中斷`;
+      } else if (count >= 5) {
+        stage = `慣行業穩固向覺，如斜樹自然傾向淨土`;
+      }
+
+      if (summaryEl) {
+        summaryEl.textContent = `已觀照實踐 ${count} / ${total} 項 · ${stage}`;
+      }
+      if (feedbackEl && count === 0) {
+        feedbackEl.textContent = `提示：可依序勾選上方日常觀照項目，建立屬於自己的「慣行業」修持紀錄。`;
+      } else if (feedbackEl) {
+        feedbackEl.textContent = `「剎那造作，還作漂沉」——願將每一次起心動念的覺照，化為不退轉的慣行。`;
+      }
+    }
+
+    function resetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認清空`;
+        const feedbackEl = document.getElementById(`checklist-feedback`);
+        if (feedbackEl) feedbackEl.textContent = `請再次點擊按鈕以清空所有觀照勾選紀錄。`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設觀照紀錄`;
+      checkedItems = {};
+      renderChecklist();
+      persistAppState();
+    }
+
+    async function persistAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            checkedItems: checkedItems,
+            simState: simState
+          });
+        } catch (err) {
+          // Graceful fallback if viewer storage rejects
+        }
+      }
+    }
+
+    function setupScrollReveals() {
+      const els = document.querySelectorAll(`.reveal-section`);
+      if (!els.length || typeof IntersectionObserver === `undefined`) return;
+      els.forEach(el => el.classList.add(`is-pending`));
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove(`is-pending`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => observer.observe(el));
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.checkedItems && typeof saved.checkedItems === `object`) {
+              checkedItems = saved.checkedItems;
+            }
+            if (saved.simState && typeof saved.simState === `object`) {
+              simState = Object.assign({}, simState, saved.simState);
+            }
+          }
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+
+      // Sync simulator inputs with restored state
+      const sliderHeavy = document.getElementById(`slider-heavy`);
+      const dirHeavy = document.getElementById(`dir-heavy`);
+      const sliderProximate = document.getElementById(`slider-proximate`);
+      const dirProximate = document.getElementById(`dir-proximate`);
+      const sliderHabitual = document.getElementById(`slider-habitual`);
+      const dirHabitual = document.getElementById(`dir-habitual`);
+      const sliderGeneral = document.getElementById(`slider-general`);
+      const dirGeneral = document.getElementById(`dir-general`);
+
+      if (sliderHeavy) sliderHeavy.value = simState.heavy;
+      if (dirHeavy) dirHeavy.value = simState.dirHeavy;
+      if (sliderProximate) sliderProximate.value = simState.proximate;
+      if (dirProximate) dirProximate.value = simState.dirProximate;
+      if (sliderHabitual) sliderHabitual.value = simState.habitual;
+      if (dirHabitual) dirHabitual.value = simState.dirHabitual;
+      if (sliderGeneral) sliderGeneral.value = simState.general;
+      if (dirGeneral) dirGeneral.value = simState.dirGeneral;
+
+      updatePresetButtons(simState.preset || `theory`);
+      const activePreset = KAMMA_PRESETS[simState.preset];
+
+      renderMindLens();
+      renderCityNodeButtons();
+      renderCityDiagram();
+      renderCityDetail();
+      renderKammaSim(activePreset ? activePreset.note : null);
+      renderCaseDetail();
+      renderChecklist();
+      setupScrollReveals();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
